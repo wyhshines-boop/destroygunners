@@ -156,6 +156,12 @@
       "key": "apk/251b7d2331266e5bb33bcdfb0b1ef7be22c71fc25e62f0cf85c74af28d59c871/DGZZ_3.0.0c_build144_gecko.apk",
       "bytes": 116098710,
       "sha256": "251b7d2331266e5bb33bcdfb0b1ef7be22c71fc25e62f0cf85c74af28d59c871"
+    },
+    {
+      "path": "/downloads/ScareSoul_1.5.1c_compat1.apk",
+      "key": "apk/5571d6349bfd30b891e5ff71d0eb5cf2d3dab28c9af9695c72ddbc02977d9c43/ScareSoul_1.5.1c_compat1.apk",
+      "bytes": 33650885,
+      "sha256": "5571d6349bfd30b891e5ff71d0eb5cf2d3dab28c9af9695c72ddbc02977d9c43"
     }
   ],
   "public_url": "https://downloads.destroygunners.com"
