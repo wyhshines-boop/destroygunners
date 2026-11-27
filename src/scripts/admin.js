@@ -1,3 +1,4 @@
+import {normalizeCoinBatch,makeCoinBatch,coinBatchProgress,processCoinBatch} from './coin-batch.js';
 import {initChatAdmin} from './chat-admin.js';
 import {initDailyAdmin} from './daily-admin.js';
 import {rewardCategories,rewardEvidence,filterRewards,displayReward,csvRewards} from './reward-catalog.js';
@@ -11,15 +12,15 @@ const selected = new Set();   // 批量发放目标 uid 集合
 $("#base").value = BASE; $("#token").value = TOKEN;
 
 function toast(msg, kind){ const t=$("#toast"); t.textContent=msg; t.className="show "+(kind||""); setTimeout(()=>t.className="",2200); }
-function setConn(on){ $("#conn").classList.toggle("on", !!on); $("#connection-status").textContent=on?"已连接":"未连接";$("#connection-settings").open=!on;showGiftBatch(); }
-async function api(ep, body){
+function setConn(on){ $("#conn").classList.toggle("on", !!on); $("#connection-status").textContent=on?"已连接":"未连接";$("#connection-settings").open=!on;showGiftBatch();showCoinBatch(); }
+async function api(ep, body, options={}){
   if(!BASE||!TOKEN){ toast("先填服务器地址和 Token","bad"); throw new Error("no config"); }
   const r = await fetch(BASE.replace(/\/$/,"")+"/"+ep, {
     method:"POST", headers:{"Content-Type":"application/json"},
     body: JSON.stringify({ admin_token:TOKEN, ...body }),
   });
   const j = await r.json();
-  if(j.status!=="OK"){ toast(ep+"："+(j.msg||"NG"),"bad"); throw new Error(j.msg||"NG"); }
+  if(j.status!=="OK"){ if(!options.quiet)toast(ep+"："+(j.msg||"NG"),"bad"); const error=new Error(j.msg||"NG");error.code=j.code;throw error; }
   return j;
 }
 const hex = (n) => "0x"+((n>>>0).toString(16));
@@ -93,7 +94,7 @@ async function loadUsers(q){
   if(generation!==userLoadGeneration)return;
   if(!Array.isArray(j.users))throw new Error("玩家列表响应无效");
   const rows = j.users;
-  $("#userCount").textContent = rows.length ? rows.length+" 名" : "";
+  $("#userCount").textContent = rows.length ? rows.length+" 名"+(j.excluded_count?" · 已排除 "+j.excluded_count+" 条异常记录":"") : "";
   $("#users").innerHTML = rows.length ? rows.map(u=>
     `<tr class="click ${selected.has(u.uid)?'sel':''}" data-uid="${esc(u.uid)}">`+
     `<td class="pk"><input type="checkbox" class="pick" ${selected.has(u.uid)?'checked':''}></td>`+
@@ -188,29 +189,50 @@ $('#grant').onclick=async()=>{
  giftBatch={server:BASE,payload,entries:Object.fromEntries([...selected].sort().map(uid=>[uid,{id:coinRequestId(),done:false}]))};
  try{saveGiftBatch();}catch(_){giftBatch=null;return toast('无法保存发奖流水，请释放浏览器存储后重试','bad');}showGiftBatch();await runGiftBatch();
 };
-let coinBatch=null;
-try{coinBatch=JSON.parse(localStorage.getItem('dgzz_pending_coins')||'null');}catch(_){}
-function saveCoinBatch(){localStorage.setItem('dgzz_pending_coins',JSON.stringify(coinBatch));}
+let coinBatch=null,coinBatchInvalid=false,coinBusy=false;
+try{coinBatch=normalizeCoinBatch(JSON.parse(localStorage.getItem('dgzz_pending_coins')||'null'));}catch(_){coinBatchInvalid=true;}
+function saveCoinBatch(){if(coinBatch)localStorage.setItem('dgzz_pending_coins',JSON.stringify(coinBatch));else localStorage.removeItem('dgzz_pending_coins');}
 function coinRequestId(){return crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(Number(c)^crypto.getRandomValues(new Uint8Array(1))[0]&15>>Number(c)/4).toString(16));}
+function showCoinBatch(){
+ const banner=$('#coin-retry-banner');banner.hidden=!coinBatch&&!coinBatchInvalid;
+ if(!coinBatch&&!coinBatchInvalid)return;
+ const progress=coinBatch?coinBatchProgress(coinBatch):null;
+ $('#coin-retry-status').textContent=coinBatchInvalid?'金币流水无法解析，请先核对发奖记录。':
+  '金币批次：每人 '+(coinBatch.payload.amount>0?'+':'')+coinBatch.payload.amount+'；'+progress.done+' 名已到账，'+progress.pending+' 名待确认'+(progress.skipped?'，'+progress.skipped+' 条无效记录已跳过':'')+'。';
+ $('#coin-retry').disabled=coinBusy||!coinBatch||coinBatch.server!==BASE||progress.pending===0;
+ $('#coin-abandon').disabled=coinBusy;
+}
+async function runCoinBatch(){
+ if(coinBusy||!coinBatch)return;
+ if(coinBatch.server!==BASE)return toast('请连接原金币批次使用的服务器','bad');
+ coinBusy=true;$('#grantCash').disabled=true;showCoinBatch();
+ try{
+  // Persist legacy batches with their original request IDs before retrying.
+  saveCoinBatch();
+  const progress=await processCoinBatch(coinBatch,body=>api('GrantCoins',body,{quiet:true}),saveCoinBatch,showCoinBatch);
+  toast(progress.pending?'已到账 '+progress.done+' 名；还有 '+progress.pending+' 名待确认，请重试原批次':'金币批次已处理：'+progress.done+' 名已到账'+(progress.skipped?'，'+progress.skipped+' 条无效记录已跳过':''),progress.pending?'bad':'ok');
+ }catch(error){toast('金币流水保存失败，请保留页面并重试原批次','bad');}
+ finally{coinBusy=false;$('#grantCash').disabled=false;showCoinBatch();}
+}
 $("#grantCash").onclick = async () => {
-  if(!selected.size) return toast("先选玩家","bad");
-  const amount=Number($("#cashAmt").value),note=$("#cashNote").value.trim();
-  if(!Number.isSafeInteger(amount)||amount===0||Math.abs(amount)>1000000) return toast("数量须为整数，单次不超过 1000000","bad");
-  if(selected.size>1 && !confirm("给 "+selected.size+" 名玩家各调整金币 "+amount+"？")) return;
-  const button=$("#grantCash");button.disabled=true;
-  const uids=[...selected].sort(),signature=JSON.stringify([BASE,uids,amount,note]);
-  if(!coinBatch||coinBatch.signature!==signature){coinBatch={signature,entries:Object.fromEntries(uids.map(uid=>[uid,{id:coinRequestId(),done:false}]))};saveCoinBatch();}
-  let ok=0,balance=null,error="";
-  try{for(const uid of uids){
-    const entry=coinBatch.entries[uid];
-    if(entry.done){ok++;balance=entry.balance;continue;}
-    try{const j=await api("GrantCoins",{uid,amount,note,request_id:entry.id});entry.done=true;entry.balance=j.balance;saveCoinBatch();ok++;balance=j.balance;}
-    catch(e){error=e.message||"连接失败";}
-  }
-  if(ok===uids.length){coinBatch=null;saveCoinBatch();}
-  toast(ok===uids.length?(uids.length===1?"已更新，账户金币 "+balance:"已更新 "+ok+" 名玩家"):"成功 "+ok+"/"+uids.length+"；"+error+"。可重试",ok===uids.length?"ok":"bad");
-  }finally{button.disabled=false;}
+ if(coinBatch||coinBatchInvalid){showCoinBatch();return toast('已有金币批次，请重试原批次或核对后结束，再新建发放','bad');}
+ if(!selected.size)return toast('先选玩家','bad');
+ const amount=Number($('#cashAmt').value),note=$('#cashNote').value.trim();
+ if(!Number.isSafeInteger(amount)||amount===0||Math.abs(amount)>1000000)return toast('数量须为整数，单次不超过 1000000','bad');
+ if(selected.size>1&&!confirm('给 '+selected.size+' 名玩家各调整金币 '+amount+'？'))return;
+ try{coinBatch=makeCoinBatch(BASE,[...selected],amount,note,coinRequestId);saveCoinBatch();}
+ catch(error){coinBatch=null;return toast('无法保存金币流水，请释放浏览器存储后重试','bad');}
+ showCoinBatch();await runCoinBatch();
 };
+$('#coin-retry').onclick=runCoinBatch;
+$('#coin-records').onclick=()=>{$('#history-uid').value=coinBatch&&Object.keys(coinBatch.entries).length===1?Object.keys(coinBatch.entries)[0]:'';openWorkspace('history');};
+$('#coin-abandon').onclick=()=>{
+ if(coinBusy)return;
+ if((coinBatchInvalid||coinBatchProgress(coinBatch).pending)&&!confirm('结束批次不会撤回已到账金币。请先核对发奖记录，确定结束吗？'))return;
+ const previous=coinBatch;coinBatch=null;
+ try{saveCoinBatch();coinBatchInvalid=false;showCoinBatch();}catch(error){coinBatch=previous;toast('无法清除本地金币流水，请重试','bad');}
+};
+showCoinBatch();
 
 const historyStates={pending:'待下发',prepared:'已生成下发数据',revoked:'已撤销',partial:'部分处理',posted:'账户已记账'};
 let historyCursor=null,historyBusy=false,historyEpoch=0;
