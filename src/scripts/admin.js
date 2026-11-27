@@ -81,9 +81,18 @@ $('#preset').onchange=()=>{const p=PRESETS.find(p=>p.id===$('#preset').value);if
 $('#reward-clear').onclick=()=>{selectedGiftCodes.clear();$('#preset').value='';renderRewardResults();renderRewardSelection();};
 $('#export-rewards').onclick=()=>{const blob=new Blob([csvRewards(CODES)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DGZZ物品对照表.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
+let userLoadGeneration=0;
 async function loadUsers(q){
+  const generation=++userLoadGeneration;
+  $("#checkAll").disabled=true;
+  $("#userCount").textContent="加载中…";
+  $("#users").setAttribute("aria-busy","true");
+  $("#users").innerHTML='<tr><td colspan="5" class="mut">正在加载玩家列表…</td></tr>';
+  try {
   const j = await api("ListUsers",{q});
-  const rows = j.users||[];
+  if(generation!==userLoadGeneration)return;
+  if(!Array.isArray(j.users))throw new Error("玩家列表响应无效");
+  const rows = j.users;
   $("#userCount").textContent = rows.length ? rows.length+" 名" : "";
   $("#users").innerHTML = rows.length ? rows.map(u=>
     `<tr class="click ${selected.has(u.uid)?'sel':''}" data-uid="${esc(u.uid)}">`+
@@ -96,6 +105,16 @@ async function loadUsers(q){
     tr.onclick=()=>{ const nv=!selected.has(uid); cb.checked=nv; toggle(uid, nv); };
   });
   syncCheckAll();
+  } catch(error) {
+    if(generation===userLoadGeneration){
+      $("#userCount").textContent="加载失败";
+      $("#users").innerHTML='<tr><td colspan="5" class="mut">玩家列表加载失败，请重试</td></tr>';
+      syncCheckAll();
+    }
+    throw error;
+  } finally {
+    if(generation===userLoadGeneration)$("#users").setAttribute("aria-busy","false");
+  }
 }
 function toggle(uid, on){
   if(on) selected.add(uid); else selected.delete(uid);
@@ -106,7 +125,7 @@ function syncCheckAll(){
   const boxes=[...document.querySelectorAll("#users .pick")];
   const all=boxes.length && boxes.every(b=>b.checked);
   const some=boxes.some(b=>b.checked);
-  const ca=$("#checkAll"); if(ca){ ca.checked=all; ca.indeterminate=!all&&some; }
+  const ca=$("#checkAll"); if(ca){ ca.disabled=boxes.length===0; ca.checked=!!all; ca.indeterminate=!all&&some; ca.setAttribute("aria-label","全选当前搜索结果（"+boxes.length+" 名）"); }
 }
 function refreshTarget(){
   const el=$("#sel"), n=selected.size;
@@ -139,11 +158,11 @@ $("#checkAll").onchange = (e) => {
     cb.checked=on; if(on) selected.add(uid); else selected.delete(uid);
     tr.classList.toggle("sel", on);
   });
-  refreshTarget();
+  syncCheckAll(); refreshTarget();
 };
 
-$("#search").onclick = () => loadUsers($("#q").value.trim());
-$("#q").addEventListener("keydown", e=>{ if(e.key==="Enter") loadUsers($("#q").value.trim()); });
+$("#search").onclick = () => loadUsers($("#q").value.trim()).catch(()=>{});
+$("#q").addEventListener("keydown", e=>{ if(e.key==="Enter") loadUsers($("#q").value.trim()).catch(()=>{}); });
 $("#refresh").onclick = loadPending;
 $("#revoke").onclick = async () => {
   if(!selected.size) return toast("先选玩家","bad");
