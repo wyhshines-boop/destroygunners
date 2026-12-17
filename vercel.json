@@ -177,8 +177,18 @@
       "permanent": false
     },
     {
+      "source": "/downloads/DGZZ_3.0.0c_build153_feedback.apk",
+      "destination": "https://downloads.destroygunners.com/apk/4745fb0faf048e5c44d14272685cafaea0a891857d7b5e1c3bf2d5fd16fe2c65/DGZZ_3.0.0c_build153_feedback.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/DGZZ_3.0.0c_build154_feedback_gecko.apk",
+      "destination": "https://downloads.destroygunners.com/apk/2ea9f6627c28ed1b8cf9755e2e25fc74e8d2a659e364342aef02fbfa62a34000/DGZZ_3.0.0c_build154_feedback_gecko.apk",
+      "permanent": false
+    },
+    {
       "source": "/downloads/DGZZ_test_latest.apk",
-      "destination": "https://downloads.destroygunners.com/apk/eb65b2633432bccf5a208b652363692d1034213f70e41273ac1d021c27114c56/DGZZ_3.0.0c_build152_policy_gecko.apk",
+      "destination": "https://downloads.destroygunners.com/apk/2ea9f6627c28ed1b8cf9755e2e25fc74e8d2a659e364342aef02fbfa62a34000/DGZZ_3.0.0c_build154_feedback_gecko.apk",
       "permanent": false
     }
   ]

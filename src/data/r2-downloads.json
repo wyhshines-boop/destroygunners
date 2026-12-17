@@ -210,6 +210,18 @@
       "key": "apk/eb65b2633432bccf5a208b652363692d1034213f70e41273ac1d021c27114c56/DGZZ_3.0.0c_build152_policy_gecko.apk",
       "bytes": 116102806,
       "sha256": "eb65b2633432bccf5a208b652363692d1034213f70e41273ac1d021c27114c56"
+    },
+    {
+      "path": "/downloads/DGZZ_3.0.0c_build153_feedback.apk",
+      "key": "apk/4745fb0faf048e5c44d14272685cafaea0a891857d7b5e1c3bf2d5fd16fe2c65/DGZZ_3.0.0c_build153_feedback.apk",
+      "bytes": 25491112,
+      "sha256": "4745fb0faf048e5c44d14272685cafaea0a891857d7b5e1c3bf2d5fd16fe2c65"
+    },
+    {
+      "path": "/downloads/DGZZ_3.0.0c_build154_feedback_gecko.apk",
+      "key": "apk/2ea9f6627c28ed1b8cf9755e2e25fc74e8d2a659e364342aef02fbfa62a34000/DGZZ_3.0.0c_build154_feedback_gecko.apk",
+      "bytes": 116106902,
+      "sha256": "2ea9f6627c28ed1b8cf9755e2e25fc74e8d2a659e364342aef02fbfa62a34000"
     }
   ],
   "public_url": "https://downloads.destroygunners.com"
