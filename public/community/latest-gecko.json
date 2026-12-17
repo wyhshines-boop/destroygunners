@@ -5,5 +5,6 @@
   "website": "https://www.destroygunners.com/zh",
   "apk_url": "https://downloads.destroygunners.com/apk/494a860727b43fe9c8271bc5a567b35e9b74d0eb78aa9f63e54a797744df8290/DGZZ_3.0.0c_build148_badges_gecko.apk",
   "sha256": "494a860727b43fe9c8271bc5a567b35e9b74d0eb78aa9f63e54a797744df8290",
+  "force_update": false,
   "published_at": "2026-12-17T17:46:48+08:00"
 }

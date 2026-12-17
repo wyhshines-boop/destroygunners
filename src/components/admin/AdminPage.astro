@@ -2,10 +2,19 @@
 import Layout from '../../layouts/Layout.astro';
 import ContentBox from '../ContentBox.astro';
 import './admin.css';
-import { hasNewTest, testRelease } from '../../data/community-release';
+import { hasNewTest, testRelease, standardRelease, geckoRelease } from '../../data/community-release';
 import r2Downloads from '../../data/r2-downloads.json';
 const testFile = r2Downloads.files.find(file => file.path === testRelease.apk_path);
 if (!testFile) throw new Error('Test APK missing from R2 manifest');
+const policies = r2Downloads.files.flatMap(file => {
+  const match = file.path.match(/\/DGZZ_[^/]+_build(\d+)[_.-]/);
+  if (!match) return [];
+  const build = Number(match[1]);
+  const gecko = file.path.includes('gecko');
+  const current = gecko ? geckoRelease : standardRelease;
+  if (build < 151 || build < current.build || (build === current.build && file.path !== current.apk_path)) return [];
+  return [{ build, gecko, file, live: file.path === current.apk_path, force: file.path === current.apk_path && current.force }];
+}).sort((a,b)=>b.build-a.build);
 const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunners 社区服管理后台',noindex:true};
 ---
 <Layout seo={seo} admin>
@@ -29,7 +38,7 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
     <button data-workspace="devil">Devil 活动</button>
     <button data-workspace="daily">每日奖励</button>
     <button data-workspace="chat">大厅聊天</button>
-    <button data-workspace="test">测试版本</button>
+    <button data-workspace="test">版本管理</button>
    </nav></aside>
    <div class="workspace-main">
     <h2 id="workspace-title" class="sr-only">玩家与奖励</h2>
@@ -94,6 +103,15 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
       <section class="pending-section"><div class="section-heading"><h3>领取记录</h3></div><div class="row"><input id="daily-history-uid" placeholder="玩家ID，留空查看全部" class="grow" /><button id="daily-history-refresh">查询</button></div><div class="box"><table><thead><tr><th>日期</th><th>玩家ID</th><th>奖励</th><th>状态</th></tr></thead><tbody id="daily-admin-history"></tbody></table></div></section>
      </section>
      <section data-view="test" hidden>
+<div class="section-heading"><h3>更新策略</h3><button type="button" id="policy-refresh" class="text-button">刷新</button></div>
+<p class="hint">仅 Build 151 及以上客户端支持。策略在对应安装包转为正式版后生效。每个新版本默认可跳过。</p>
+{policies.map(({build,gecko,file,live,force})=>
+ <div class="row" data-policy-build={build} data-hash={file.sha256} data-default={String(force)}>
+  <label class="grow" for={'policy-'+file.sha256}>{gecko?'GeckoView':'普通版'} · Build {build} · {live?'正式版':'待发布'}</label>
+  <select id={'policy-'+file.sha256} disabled><option value="false">可跳过</option><option value="true">强制更新</option></select>
+  <button type="button" disabled>保存</button><span class="hint" role="status">连接后读取</span>
+ </div>)}
+
 {hasNewTest ? <div>
 <div class="section-heading"><h3>最新测试版 · Build {testRelease.build}</h3></div>
 <h4>{testRelease.version} · {testRelease.title}</h4>
@@ -104,7 +122,7 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
 </section>
 <section data-view="chat" hidden>
 <div class="section-heading"><h3>大厅聊天</h3><button id="chat-admin-refresh" type="button">刷新消息</button></div>
-<p class="hint">显示最近100条消息。玩家端显示最近50条，服务器保留500条。</p>
+<p class="hint">服务器保留全部消息。后台显示最近 100 条，游戏内显示最近 50 条。</p>
 <div class="box"><table><thead><tr><th>时间</th><th>昵称</th><th>玩家ID</th><th>消息</th><th>管理</th></tr></thead><tbody id="chat-admin-messages"></tbody></table></div>
 <form id="chat-mute-form" class="row"><input id="chat-mute-uid" placeholder="玩家ID" aria-label="禁言玩家ID" required pattern="[0-9]{10}" /><select id="chat-mute-minutes" aria-label="禁言时长"><option value="60">1小时</option><option value="1440">1天</option><option value="10080">7天</option><option value="0">解除禁言</option></select><button type="submit">保存禁言设置</button></form>
 <div id="chat-admin-mutes"></div></section>

@@ -20,6 +20,12 @@ Workers Builds 项目：`destroygunners`，根目录 `/`，构建命令 `npm run
 
 发布新版时保留 `worker.js` 中的历史 GeckoView 构建号，并将被替换的兼容版构建号加入列表。使用 `npx wrangler dev` 核对两类 `/community/latest.json?installed=构建号` 请求。仅运行 Astro 无法验证分流。
 
+## 更新策略
+
+在后台「版本管理」选择对应 Build 的「可跳过」或「强制更新」，点击保存。策略绑定构建号和 APK 的 SHA-256，正式发布时必须使用同一安装包。测试包不会自动成为正式版。需要撤回时选择「可跳过」并保存。
+
+仅安装了 Build 151 或更高版本的用户能识别强制更新。普通版和 GeckoView 版分别设置。新版本默认可跳过，后台保存的策略优先于清单的 `force_update`。检查失败时保留已确认的强制提示，首次检查失败不阻止进入。不要在生产环境伪造更高版本测试。
+
 ## 最新测试版（固定入口）
 
 管理页 `https://www.destroygunners.com/zh/admin#test` 只显示最新一份测试版，下载地址固定为 `/downloads/DGZZ_test_latest.apk`。每次制作测试包，都先上传R2并核对大小，再替换 `src/data/test-release.json` 的构建号、说明和 apk_path，并更新 CF/Vercel 中固定下载地址的临时重定向。不要增加测试历史列表，不要将测试包误设为正式版自动更新。R2 对象仍按哈希保存，更新固定入口即可，避免缓存旧包。

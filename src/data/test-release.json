@@ -1,9 +1,9 @@
 {
-  "build": 149,
+  "build": 152,
   "version": "3.0.0c",
-  "title": "普通测试版",
+  "title": "GeckoView 兼容测试版",
   "date": "2026-12-17",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build149_contact.apk",
-  "notes": "新增联系邮箱和客服联系方式。",
-  "variant": "standard"
+  "apk_path": "/downloads/DGZZ_3.0.0c_build152_policy_gecko.apk",
+  "notes": "新增联系邮箱和客服联系方式，支持按版本设置强制更新。",
+  "variant": "gecko"
 }

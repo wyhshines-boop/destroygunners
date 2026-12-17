@@ -9,7 +9,7 @@ function release(file: string) {
 		entry.sha256 === manifest.sha256 && downloads.public_url + '/' + entry.key === manifest.apk_url
 	);
 	if (!apk || !Number.isInteger(manifest.version_code)) throw new Error('Invalid release manifest ' + file);
-	return { build: manifest.version_code as number, apk_path: apk.path };
+	return { build: manifest.version_code as number, apk_path: apk.path, force: manifest.force_update === true };
 }
 
 export const standardRelease = release('latest.json');
