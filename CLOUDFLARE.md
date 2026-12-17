@@ -2,7 +2,7 @@
 
 Workers Builds 项目：`destroygunners`，根目录 `/`，构建命令 `npm run build`，部署命令 `npx wrangler deploy`，分支 `main`。
 
-`wrangler.jsonc` 直接发布 Astro 的静态 `dist`，无需 Cloudflare 服务端适配器。主站域名和 DNS 不随此配置切换。
+`wrangler.jsonc` 发布 Astro 的静态 `dist`。仅 `/community/latest.json` 优先交给 `worker.js`，按客户端已安装的版本号返回更新信息。主站域名和 DNS 不随此配置切换。
 
 ## APK 存储
 
@@ -14,10 +14,16 @@ Workers Builds 项目：`destroygunners`，根目录 `/`，构建命令 `npm run
 
 更新 APK：先按清单键格式上传到 R2，检查下载元数据，再更新清单、两处重定向和相应版本信息。未登记到 R2 清单的新 APK 会阻止构建。123 中国大陆下载仍单独维护，Build127 暂无123镜像。
 
-社区服正式版仍是 Build126；Build127 是独立安装的兼容测试版，不更改正式版自动更新清单。
+## 正式版
+
+普通版 Build 145 使用 `public/community/latest.json`，内置 GeckoView 的兼容版 Build 146 使用 `public/community/latest-gecko.json`。两条更新清单都使用 R2 不可变链接和对应文件的 SHA-256。没有 installed 参数时返回普通版。
+
+发布新版时保留 `worker.js` 中的历史 GeckoView 构建号，并将被替换的兼容版构建号加入列表。使用 `npx wrangler dev` 核对两类 `/community/latest.json?installed=构建号` 请求。仅运行 Astro 无法验证分流。
 
 ## 最新测试版（固定入口）
 
 管理页 `https://www.destroygunners.com/zh/admin#test` 只显示最新一份测试版，下载地址固定为 `/downloads/DGZZ_test_latest.apk`。每次制作测试包，都先上传R2并核对大小，再替换 `src/data/test-release.json` 的构建号、说明和 apk_path，并更新 CF/Vercel 中固定下载地址的临时重定向。不要增加测试历史列表，不要将测试包误设为正式版自动更新。R2 对象仍按哈希保存，更新固定入口即可，避免缓存旧包。
 
-后续测试包统一用 `python3 scripts/publish-test-apk.py --apk <签名APK> --build <构建号> --title <标题> --notes <说明>` 上传并替换唯一测试入口。当前合并基线为 Build130（保留127兼容改动、128聊天）；原127独立兼容包仍可下载。正式版清单的apk_url使用R2正式域名直接地址。
+后续测试包统一用 `python3 scripts/publish-test-apk.py --apk <签名APK> --build <构建号> --title <标题> --notes <说明>` 上传并替换唯一测试入口。
+
+当测试版构建号不高于已发布的最高版本时，首页和后台会隐藏测试下载，已分享的固定链接继续可用。
