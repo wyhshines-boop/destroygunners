@@ -3,7 +3,7 @@ import gecko from './public/community/latest-gecko.json';
 
 // The Android updater sends the installed version code, without a variant flag.
 // Keep prior GeckoView releases in this list when a new one ships.
-const geckoBuilds = new Set(['142', '144', '146', '148', '150', '152', '154', '156', '158', String(gecko.version_code)]);
+const geckoBuilds = new Set(['142', '144', '146', '148', '150', '152', '154', '156', '158', '160', String(gecko.version_code)]);
 
 export default {
   async fetch(request, env) {

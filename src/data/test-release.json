@@ -1,9 +1,9 @@
 {
-  "build": 158,
+  "build": 160,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
-  "date": "2026-12-17",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build158_pvp_gecko.apk",
-  "notes": "优化 PvP 敌机走位和预瞄。",
+  "date": "2026-12-18",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build160_pvp_gecko.apk",
+  "notes": "PvP 敌机血量提高 75%，增加持续走位和短距离冲刺。",
   "variant": "gecko"
 }
