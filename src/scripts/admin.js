@@ -128,7 +128,35 @@ function syncCheckAll(){
   const some=boxes.some(b=>b.checked);
   const ca=$("#checkAll"); if(ca){ ca.disabled=boxes.length===0; ca.checked=!!all; ca.indeterminate=!all&&some; ca.setAttribute("aria-label","全选当前搜索结果（"+boxes.length+" 名）"); }
 }
+let contactRequest=0;
+function clearContact(){
+  ++contactRequest;
+  $("#contact-controls").hidden=selected.size!==1;
+  $("#player-contact").textContent="";
+  $("#show-contact").disabled=false;
+  $("#show-contact").textContent="查看联系邮箱";
+}
+$("#show-contact").onclick=async()=>{
+  if(selected.size!==1||$("#player-contact").textContent){clearContact();return;}
+  const uid=[...selected][0], request=++contactRequest;
+  $("#show-contact").disabled=true;
+  try{
+    const info=await api("AdminContact",{uid},{quiet:true});
+    if(request!==contactRequest||selected.size!==1||!selected.has(uid))return;
+    $("#player-contact").textContent=info.email?uid+" · "+info.email+"（未验证，仅供联系）":"未填写邮箱";
+    $("#show-contact").textContent="隐藏";
+  }catch{
+    if(request===contactRequest)toast("无法读取联系邮箱","bad");
+  }finally{
+    if(request===contactRequest)$("#show-contact").disabled=false;
+  }
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearContact();});
+document.querySelectorAll("[data-workspace]").forEach(button=>button.addEventListener("click",clearContact));
+$("#token").addEventListener("input",clearContact);
+$("#base").addEventListener("input",clearContact);
 function refreshTarget(){
+  clearContact();
   const el=$("#sel"), n=selected.size;
   if(n===0){ el.textContent="未选择"; el.className="target none"; }
   else if(n===1){ el.textContent=[...selected][0]; el.className="target"; }

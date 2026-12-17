@@ -40,6 +40,10 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
         <div class="section-heading"><h3 id="players-title">选择玩家</h3><span class="mut" id="userCount" role="status"></span></div>
         <div class="row"><label for="q" class="sr-only">搜索玩家</label><input id="q" class="grow" placeholder="搜索 UID / DGID" /><button id="search">搜索</button></div>
         <div class="box user-table"><table><thead><tr><th class="pk"><input type="checkbox" id="checkAll" aria-label="全选当前搜索结果" disabled /></th><th>UID</th><th>Lv</th><th>DGID</th><th>更新</th></tr></thead><tbody id="users"><tr><td colspan="5" class="mut">连接服务器后显示玩家</td></tr></tbody></table></div>
+        <div id="contact-controls" class="row" hidden>
+         <button id="show-contact" class="text-button" type="button">查看联系邮箱</button>
+         <span id="player-contact" class="mut" role="status" style="overflow-wrap:anywhere;user-select:text"></span>
+        </div>
        </section>
        <div class="reward-column">
         <section aria-labelledby="rewards-title">
