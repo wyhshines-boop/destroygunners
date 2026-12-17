@@ -7,6 +7,7 @@ export const translations = {
 			mecha: 'MECHA',
 			enemy: 'ENEMY',
 			assets: 'ASSETS',
+			feedback: 'FEEDBACK',
 		},
 		notifications: {
 			title: "Destroy Gunners ZZ Downloads",
@@ -198,6 +199,7 @@ export const translations = {
 			mecha: '机甲',
 			enemy: '敌军',
 			assets: '素材',
+			feedback: '反馈',
 		},
 		notifications: {
 			title: "Destroy Gunners ZZ 下载",
@@ -389,6 +391,7 @@ export const translations = {
 			mecha: 'メカ',
 			enemy: '敵軍',
 			assets: 'アセット',
+			feedback: 'ご意見',
 		},
 		notifications: {
 			title: "Destroy Gunners ZZ ダウンロード",

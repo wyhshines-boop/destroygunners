@@ -23,9 +23,9 @@ const switchHref = getLocalizedPath(basePath, switchLang);
 				<a href={getLocalizedPath('/', lang)} class={basePath === '/' ? 'active' : ''}>{tr.nav.home}</a>
 				<a href={getLocalizedPath('/story', lang)} class={basePath.startsWith('/story') ? 'active' : ''}>{tr.nav.story}</a>
 				<a href={getLocalizedPath('/mechas', lang)} class={basePath.startsWith('/mechas') ? 'active' : ''}>{tr.nav.mecha}</a>
-				<div class="mobile-break"></div>
 				<a href={getLocalizedPath('/enemies', lang)} class={basePath.startsWith('/enemies') ? 'active' : ''}>{tr.nav.enemy}</a>
 				<a href={getLocalizedPath('/assets', lang)} class={basePath.startsWith('/assets') ? 'active' : ''}>{tr.nav.assets}</a>
+				<a href={getLocalizedPath('/feedback', lang)} class={basePath.startsWith('/feedback') ? 'active' : ''}>{tr.nav.feedback}</a>
 			</nav>
 			{!admin && <div class="nav-actions">
 				<a href={switchHref} class="lang-switch" aria-label={switchLabel} title={switchLabel}>
@@ -182,17 +182,13 @@ const switchHref = getLocalizedPath(basePath, switchLang);
 		position: relative;
 		font-size: 1rem;
 		padding: 4px 8px;
-		transition: all 0.2s;
+		transition: background-color 0.2s, text-shadow 0.2s;
 	}
 
 	.nav-links a:hover,
 	.nav-links a.active {
 		background: rgba(0, 240, 255, 0.25);
 		text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
-	}
-
-	.mobile-break {
-		display: none;
 	}
 
 	.nav-actions {
@@ -214,52 +210,53 @@ const switchHref = getLocalizedPath(basePath, switchLang);
 		color: #00f0ff;
 	}
 
+	@media (min-width: 801px) and (max-width: 920px) {
+		.nav-container { gap: 16px; }
+		.nav-links { gap: 10px; }
+	}
+
 	@media (max-width: 800px) {
+		.global-navbar { padding: 0 clamp(8px, 3vw, 20px); }
+
 		.nav-container {
-			flex-wrap: nowrap;
 			height: auto;
-			padding: 10px 0;
-			justify-content: space-between;
-			align-items: center;
-			gap: 10px;
-		}
-
-		.nav-right {
-			min-width: 0;
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: center;
-			gap: 0 12px;
-			flex: 1;
-		}
-
-		.nav-links, .nav-actions {
-			display: contents;
-		}
-
-		.nav-links a {
-			padding: 2px 4px;
-			width: auto;
-			text-align: left;
-			white-space: nowrap;
-			font-size: 0.85rem;
-			line-height: 1.2;
-		}
-
-		.mobile-break {
-			display: block;
-			flex-basis: 100%;
-			height: 0;
+			padding: 6px 0;
+			gap: clamp(4px, 1.5vw, 12px);
 		}
 
 		.logo-img {
-			height: 44px;
+			width: min(22vw, 108px);
+			height: auto;
 		}
 
-		.bgm-toggle, .lang-switch {
-			margin-left: 5px;
+		.nav-right {
+			display: flex;
+			align-items: center;
+			gap: inherit;
+			flex: 1;
 		}
+
+		.nav-links {
+			display: grid;
+			grid-template-columns: repeat(3, auto);
+			justify-content: space-evenly;
+			flex: 1;
+			gap: 0;
+		}
+
+		.nav-links a {
+			padding: 5px clamp(2px, 1vw, 8px);
+			text-align: center;
+			white-space: nowrap;
+			font-size: clamp(12px, 3.5vw, 0.9rem);
+			line-height: 1.35;
+		}
+
+		.nav-actions {
+			flex-direction: column;
+			gap: 0;
+		}
+
+		.bgm-toggle, .lang-switch { padding: 6px; }
 	}
-
 </style>
