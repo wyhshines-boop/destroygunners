@@ -5,9 +5,9 @@ import { getLocalizedPath, type Lang } from '../i18n/translations';
 interface Props {lang: Lang}
 const {lang}=Astro.props;
 const t={
- zh:{title:'游戏反馈',desc:'提交游戏问题或建议，帮助我们改进 Destroy Gunners ZZ。',home:'返回首页',category:'反馈类型',categories:['游戏故障','PvP 与平衡性','账户与存档','功能建议','其他'],content:'反馈内容',hint:'请描述遇到的问题或建议。遇到故障时，请注明机型、游戏版本和复现步骤。',dgid:'玩家 ID',digits:'10 位数字',email:'联系邮箱',privacy:'玩家 ID 和邮箱可留空。反馈仅管理员可见，请勿填写密码或恢复码。',send:'提交反馈',sent:'反馈已收到，谢谢你！',rate:'提交过于频繁，请稍后再试。',fail:'提交未确认，请重试。',invalid:'请检查反馈内容、玩家 ID 和邮箱格式。',again:'再写一条'},
- en:{title:'Game feedback',desc:'Report a problem or suggest improvements to Destroy Gunners ZZ.',home:'Back to home',category:'Topic',categories:['Bug report','PvP and balance','Account and saves','Feature request','Other'],content:'Feedback',hint:'Share your idea or describe the issue. For bugs, include your device, game build and steps to reproduce.',dgid:'Player ID',digits:'10 digits',email:'Contact email',privacy:'Player ID and email are optional. Only admins can see your feedback. Never include passwords or recovery codes.',send:'Send feedback',sent:'Thanks! We received your feedback.',rate:'Too many submissions. Please try again later.',fail:'Submission could not be confirmed. Please retry.',invalid:'Check your feedback, player ID and email.',again:'Send another'},
- ja:{title:'ご意見・不具合報告',desc:'Destroy Gunners ZZ へのご意見や不具合をお寄せください。',home:'ホームに戻る',category:'種類',categories:['不具合','PvP・ゲームバランス','アカウント・セーブ','機能の提案','その他'],content:'内容',hint:'ご意見やお困りの状況をお書きください。不具合の場合は機種、ビルド番号、再現手順もお知らせください。',dgid:'プレイヤー ID',digits:'数字10桁',email:'メールアドレス',privacy:'ID とメールアドレスは省略できます。内容は管理者だけが確認します。パスワードや復旧コードは書かないでください。',send:'送信する',sent:'受け付けました。ありがとうございます！',rate:'時間をおいて再度お試しください。',fail:'送信を確認できませんでした。もう一度お試しください。',invalid:'内容、ID、メールアドレスをご確認ください。',again:'続けて送信'}
+ zh:{title:'游戏反馈',desc:'提交游戏问题或建议，帮助我们改进 Destroy Gunners ZZ。',home:'返回首页',category:'反馈类型',categories:['游戏故障','PvP 与平衡性','账户与存档','功能建议','其他'],content:'反馈内容',hint:'请描述遇到的问题或建议。遇到故障时，请注明机型、游戏版本和复现步骤。',dgid:'玩家 ID',digits:'10 位数字',email:'联系邮箱（必填）',privacy:'玩家 ID 可留空。反馈仅管理员可见，请勿填写密码或恢复码。',send:'提交反馈',sent:'反馈已收到，谢谢你！',rate:'提交过于频繁，请稍后再试。',fail:'提交未确认，请重试。',invalid:'请检查反馈内容、玩家 ID 和邮箱格式。',again:'再写一条'},
+ en:{title:'Game feedback',desc:'Report a problem or suggest improvements to Destroy Gunners ZZ.',home:'Back to home',category:'Topic',categories:['Bug report','PvP and balance','Account and saves','Feature request','Other'],content:'Feedback',hint:'Share your idea or describe the issue. For bugs, include your device, game build and steps to reproduce.',dgid:'Player ID',digits:'10 digits',email:'Contact email (required)',privacy:'Player ID is optional. Only admins can see your feedback. Never include passwords or recovery codes.',send:'Send feedback',sent:'Thanks! We received your feedback.',rate:'Too many submissions. Please try again later.',fail:'Submission could not be confirmed. Please retry.',invalid:'Check your feedback, player ID and email.',again:'Send another'},
+ ja:{title:'ご意見・不具合報告',desc:'Destroy Gunners ZZ へのご意見や不具合をお寄せください。',home:'ホームに戻る',category:'種類',categories:['不具合','PvP・ゲームバランス','アカウント・セーブ','機能の提案','その他'],content:'内容',hint:'ご意見やお困りの状況をお書きください。不具合の場合は機種、ビルド番号、再現手順もお知らせください。',dgid:'プレイヤー ID',digits:'数字10桁',email:'メールアドレス（必須）',privacy:'プレイヤー ID は省略できます。内容は管理者だけが確認します。パスワードや復旧コードは書かないでください。',send:'送信する',sent:'受け付けました。ありがとうございます！',rate:'時間をおいて再度お試しください。',fail:'送信を確認できませんでした。もう一度お試しください。',invalid:'内容、ID、メールアドレスをご確認ください。',again:'続けて送信'}
 }[lang];
 ---
 <Layout seo={{title:t.title+' | Destroy Gunners ZZ',description:t.desc}}>
@@ -19,7 +19,7 @@ const t={
     <label>{t.content}<textarea name="content" required maxlength="2000" rows="6" placeholder={t.hint}></textarea></label>
     <div class="contacts">
      <label>{t.dgid}<input name="dgid" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder={t.digits} /></label>
-     <label>{t.email}<input name="email" type="email" autocomplete="email" maxlength="254" /></label>
+     <label>{t.email}<input name="email" type="email" required pattern=".+@.+[.].+" autocomplete="email" maxlength="254" /></label>
     </div>
     <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>
     <p>{t.privacy}</p>
