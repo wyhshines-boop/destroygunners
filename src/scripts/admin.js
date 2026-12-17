@@ -1,3 +1,4 @@
+import {initFeedback} from './admin-feedback.js';
 import {initUpdates} from './admin-updates.js';
 import {normalizeCoinBatch,makeCoinBatch,coinBatchProgress,processCoinBatch} from './coin-batch.js';
 import {initChatAdmin} from './chat-admin.js';
@@ -29,9 +30,10 @@ const esc = (s) => String(s??"").replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;","
 const ts = (s) => (s||"").slice(0,16).replace("T"," ");
 
 $("#save").onclick = async () => {
+  feedback.clear();
   BASE=$("#base").value.trim(); TOKEN=$("#token").value.trim();
   localStorage.setItem("dgzz_base",BASE); localStorage.setItem("dgzz_token",TOKEN);
-  try{ await loadCodes(); await loadUsers(""); setConn(true); if(location.hash==='#test')loadUpdates(); await loadDevilConfig(); if(!articleBusy)await loadEventArticle(); toast("已连接","ok"); }
+  try{ await loadCodes(); await loadUsers(""); setConn(true); if(location.hash==='#test')loadUpdates(); if(location.hash==='#feedback')feedback.load(); await loadDevilConfig(); if(!articleBusy)await loadEventArticle(); toast("已连接","ok"); }
   catch(e){ setConn(false); }
 };
 
@@ -455,9 +457,10 @@ async function openWorkspace(name){
  }
  document.querySelectorAll('[data-workspace]').forEach(el=>{const on=el.dataset.workspace===name;el.classList.toggle('active',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
  document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==(article?'content':name);});
- const headings={rewards:'玩家与奖励',history:'发奖记录',notice:'公告管理',event:'活动图文',devil:'Devil 活动',daily:'每日奖励',chat:'大厅聊天',test:'版本管理'};
+ const headings={rewards:'玩家与奖励',history:'发奖记录',notice:'公告管理',event:'活动图文',devil:'Devil 活动',daily:'每日奖励',chat:'大厅聊天',feedback:'玩家反馈',test:'版本管理'};
  $('#workspace-title').textContent=headings[name]||headings.rewards;
  history.replaceState(null,'','#'+name);
+ if(name==='feedback'&&BASE&&TOKEN)feedback.load();else feedback.clear();
  if(name==='test'&&BASE&&TOKEN)loadUpdates();
  if(name==='history')loadRewardHistory(true);
  if(name==='chat'&&BASE&&TOKEN)loadChatAdmin().catch(()=>{});
@@ -466,5 +469,6 @@ async function openWorkspace(name){
 document.querySelectorAll('[data-workspace]').forEach(el=>el.onclick=()=>openWorkspace(el.dataset.workspace));
 const loadDailyAdmin=initDailyAdmin(api,()=>CODES);
 const loadChatAdmin=initChatAdmin(api,toast);
+const feedback=initFeedback(api,toast);
 const loadUpdates=initUpdates(api,toast);
-const initialWorkspace=location.hash.slice(1);if(['rewards','history','notice','event','devil','daily','chat','test'].includes(initialWorkspace))openWorkspace(initialWorkspace);
+const initialWorkspace=location.hash.slice(1);if(['rewards','history','notice','event','devil','daily','chat','feedback','test'].includes(initialWorkspace))openWorkspace(initialWorkspace);

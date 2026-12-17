@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContentBox from './ContentBox.astro';
+import { getLocalizedPath, type Lang } from '../i18n/translations';
+interface Props {lang: Lang}
+const {lang}=Astro.props;
+const t={
+ zh:{title:'游戏反馈',desc:'提交游戏问题或建议，帮助我们改进 Destroy Gunners ZZ。',home:'返回首页',category:'反馈类型',categories:['游戏故障','PvP 与平衡性','账户与存档','功能建议','其他'],content:'反馈内容',hint:'请描述遇到的问题或建议。遇到故障时，请注明机型、游戏版本和复现步骤。',dgid:'玩家 ID',digits:'10 位数字',email:'联系邮箱',privacy:'玩家 ID 和邮箱可留空。反馈仅管理员可见，请勿填写密码或恢复码。',send:'提交反馈',sent:'反馈已收到，谢谢你！',rate:'提交过于频繁，请稍后再试。',fail:'提交未确认，请重试。',invalid:'请检查反馈内容、玩家 ID 和邮箱格式。',again:'再写一条'},
+ en:{title:'Game feedback',desc:'Report a problem or suggest improvements to Destroy Gunners ZZ.',home:'Back to home',category:'Topic',categories:['Bug report','PvP and balance','Account and saves','Feature request','Other'],content:'Feedback',hint:'Share your idea or describe the issue. For bugs, include your device, game build and steps to reproduce.',dgid:'Player ID',digits:'10 digits',email:'Contact email',privacy:'Player ID and email are optional. Only admins can see your feedback. Never include passwords or recovery codes.',send:'Send feedback',sent:'Thanks! We received your feedback.',rate:'Too many submissions. Please try again later.',fail:'Submission could not be confirmed. Please retry.',invalid:'Check your feedback, player ID and email.',again:'Send another'},
+ ja:{title:'ご意見・不具合報告',desc:'Destroy Gunners ZZ へのご意見や不具合をお寄せください。',home:'ホームに戻る',category:'種類',categories:['不具合','PvP・ゲームバランス','アカウント・セーブ','機能の提案','その他'],content:'内容',hint:'ご意見やお困りの状況をお書きください。不具合の場合は機種、ビルド番号、再現手順もお知らせください。',dgid:'プレイヤー ID',digits:'数字10桁',email:'メールアドレス',privacy:'ID とメールアドレスは省略できます。内容は管理者だけが確認します。パスワードや復旧コードは書かないでください。',send:'送信する',sent:'受け付けました。ありがとうございます！',rate:'時間をおいて再度お試しください。',fail:'送信を確認できませんでした。もう一度お試しください。',invalid:'内容、ID、メールアドレスをご確認ください。',again:'続けて送信'}
+}[lang];
+---
+<Layout seo={{title:t.title+' | Destroy Gunners ZZ',description:t.desc}}>
+ <main class="feedback">
+  <ContentBox>
+   <div class="head"><h1>{t.title}</h1><a href={getLocalizedPath('/',lang)}>{t.home}</a></div>
+   <form id="feedback-form" method="post" data-locale={lang} data-error={t.fail} data-rate={t.rate} data-invalid={t.invalid}>
+    <label>{t.category}<select name="category">{['bug','balance','account','idea','other'].map((k,i)=><option value={k}>{t.categories[i]}</option>)}</select></label>
+    <label>{t.content}<textarea name="content" required maxlength="2000" rows="6" placeholder={t.hint}></textarea></label>
+    <div class="contacts">
+     <label>{t.dgid}<input name="dgid" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder={t.digits} /></label>
+     <label>{t.email}<input name="email" type="email" autocomplete="email" maxlength="254" /></label>
+    </div>
+    <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <p>{t.privacy}</p>
+    <div class="action"><button type="submit">{t.send}</button><span role="alert"></span></div>
+   </form>
+   <div id="feedback-sent" hidden><h2 tabindex="-1">{t.sent}</h2><button type="button">{t.again}</button></div>
+  </ContentBox>
+ </main>
+</Layout>
+<script>
+ function requestId(){
+  const b=crypto.getRandomValues(new Uint8Array(16));
+  b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  return Array.from(b,(v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('');
+ }
+ function setupFeedback(){
+  const form=document.querySelector<HTMLFormElement>('#feedback-form');
+  if(!form || form.dataset.ready) return;
+  form.dataset.ready='true';
+  const sent=document.querySelector<HTMLElement>('#feedback-sent')!;
+  const submit=form.querySelector('button')!;
+  const error=form.querySelector<HTMLElement>('[role=alert]')!;
+  let last='',id='';
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   if(submit.disabled)return;
+   const t=form.dataset,fields=Object.fromEntries(new FormData(form));
+   if(!String(fields.content).trim()){error.textContent=t.invalid!;return;}
+   const signature=JSON.stringify(fields);
+   if(signature!==last){id=requestId();last=signature;}
+   error.textContent='';
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),15000);
+   const controls=form.querySelectorAll('textarea,input,select,button');
+   controls.forEach(c=>(c as HTMLInputElement).disabled=true);
+   try{
+    const res=await fetch('https://ttbuviubnrmjhhpsaygs.supabase.co/functions/v1/dgzz/FeedbackSend',{
+     method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+     body:JSON.stringify({...fields,locale:t.locale,request_id:id})
+    });
+    const data=await res.json();
+    if(!res.ok||data.status!=='OK'){
+     error.textContent=(data.code==='RATE_LIMITED'?t.rate:data.code==='INVALID_REQUEST'?t.invalid:t.error)!;
+     return;
+    }
+    last='';id='';form.reset();form.hidden=true;sent.hidden=false;sent.querySelector('h2')!.focus();
+   }catch{error.textContent=t.error!;}
+   finally{clearTimeout(timer);controls.forEach(c=>(c as HTMLInputElement).disabled=false);}
+  };
+  sent.querySelector('button')!.onclick=()=>{sent.hidden=true;form.hidden=false;form.querySelector('select')!.focus();};
+ }
+ document.addEventListener('astro:page-load',setupFeedback);
+ setupFeedback();
+</script>
+<style>
+ .feedback{max-width:800px;padding:24px 16px;margin:auto;color:#e0ffff}
+ .head,.action{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+ h1,h2{font-size:1.35rem;margin:0}a{color:#76f5ff;text-underline-offset:4px}
+ form:not([hidden]),#feedback-sent:not([hidden]){display:grid;gap:18px;margin-top:24px}
+ label:not([hidden]){display:grid;gap:7px;min-width:0}
+ input,select,textarea,button{box-sizing:border-box;color:#eeffff;background:#03191f;border:1px solid #39737b;font:inherit;font-size:16px;padding:11px;width:100%;min-width:0}
+ textarea{resize:vertical;line-height:1.6}::placeholder{color:#8faeb2}
+ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #00edee;outline-offset:2px}
+ .contacts{display:grid;grid-template-columns:2fr 3fr;gap:16px}
+ p{color:#aed0d4;margin:0;font-size:.9rem;line-height:1.6}
+ button{cursor:pointer;background:#03e5e1;color:#002428;font-weight:bold;width:fit-content;padding:12px 26px}
+ button:disabled{opacity:.6;cursor:wait}button:hover{background:#89ffff}
+ [role=alert]{color:#ffb396}
+ @media(max-width:600px){.contacts{grid-template-columns:1fr}.feedback{padding:10px}.action button{width:100%}h1{font-size:1.15rem}}
+</style>

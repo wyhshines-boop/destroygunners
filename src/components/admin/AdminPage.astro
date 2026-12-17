@@ -38,6 +38,7 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
     <button data-workspace="devil">Devil 活动</button>
     <button data-workspace="daily">每日奖励</button>
     <button data-workspace="chat">大厅聊天</button>
+    <button data-workspace="feedback">玩家反馈</button>
     <button data-workspace="test">版本管理</button>
    </nav></aside>
    <div class="workspace-main">
@@ -119,6 +120,15 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
 <p>{testRelease.notes}</p>
 <p><a class="test-download" href="/downloads/DGZZ_test_latest.apk" download>下载最新测试版</a></p>
 </div> : <p class="hint">暂无新测试版。</p>}
+</section>
+<section data-view="feedback" hidden>
+ <div class="section-heading"><h3>玩家反馈</h3>
+  <div class="row"><select aria-label="筛选反馈状态"><option value="">全部状态</option><option value="new">待处理</option><option value="working">处理中</option><option value="done">已处理</option></select>
+  <button id="feedback-refresh" type="button">刷新</button></div>
+ </div>
+ <p class="hint">玩家 ID 和邮箱由玩家自行填写，未经验证。</p>
+ <div id="feedback-items"></div><p role="status"></p>
+ <button id="feedback-more" type="button" hidden>加载更多</button>
 </section>
 <section data-view="chat" hidden>
 <div class="section-heading"><h3>大厅聊天</h3><button id="chat-admin-refresh" type="button">刷新消息</button></div>

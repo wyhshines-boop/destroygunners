@@ -57,3 +57,9 @@ html.admin-site::-webkit-scrollbar-corner,.admin-shell ::-webkit-scrollbar-corne
 #chat-admin-messages td:nth-child(4){white-space:pre-wrap;overflow-wrap:anywhere;min-width:180px;max-width:450px}#chat-admin-messages button{margin:3px}#chat-admin-mutes p{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 .admin-shell .test-download{display:inline-block;padding:12px 20px;border:1px solid #2e737d;background:#10363d;color:#bafcff;text-decoration:none}.admin-shell .test-download:hover{background:#174850}
+
+#feedback-items article{padding:18px 0;border-bottom:1px solid #22505a;overflow-wrap:anywhere}
+#feedback-items p{margin:12px 0;white-space:pre-wrap;line-height:1.65}
+#feedback-items time,#feedback-items small{color:#aad5d8;font-size:14px}
+#feedback-items select,[data-view=feedback] .row select{width:auto}
+#feedback-more{margin-top:16px}

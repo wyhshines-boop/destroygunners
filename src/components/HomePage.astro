@@ -3,7 +3,7 @@ import ContentBox from './ContentBox.astro';
 import DownloadButton from './DownloadButton.astro';
 import borderImg from '../img/border.webp';
 import buttonImg from '../img/button.webp';
-import { type Lang, t } from '../i18n/translations';
+import { type Lang, t, getLocalizedPath } from '../i18n/translations';
 import Giscus from './Giscus.astro';
 import MechaShowcase from './MechaShowcase.astro';
 
@@ -212,6 +212,7 @@ const communityUpdateCopy = {
 
 		<ContentBox title={tr.about.title}>
 			<p>{tr.about.description}</p>
+			<p><a href={getLocalizedPath('/feedback',lang)}>{{zh:'游戏反馈',en:'Game feedback',ja:'ご意見・不具合報告'}[lang]}</a></p>
 			<p>{tr.about.contact} <a href="mailto:wyhshines@gmail.com">wyhshines@gmail.com</a></p>
 		</ContentBox>
 	</main>
