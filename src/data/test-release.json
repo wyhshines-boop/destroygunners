@@ -1,9 +1,9 @@
 {
-  "build": 144,
+  "build": 146,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
-  "date": "2026-11-15",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build144_gecko.apk",
-  "notes": "内置 GeckoView，已合入金币订单恢复修复。",
+  "date": "2026-12-17",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build146_combat_gecko.apk",
+  "notes": "地图聊天接入大厅，优化 PvP 匹配和好友装备同步。",
   "variant": "gecko"
 }

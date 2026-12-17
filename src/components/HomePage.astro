@@ -33,6 +33,9 @@ const testDownloadLabel = 'variant' in testRelease && testRelease.variant === 'g
  : testRelease.variant === 'gecko'
  ? {zh:'GeckoView 测试版下载',en:'GeckoView test download',ja:'GeckoView テスト版ダウンロード'}[lang]
  : {zh:'测试版下载',en:'Test download',ja:'テスト版ダウンロード'}[lang];
+const panelTest = testRelease.variant === 'gecko'
+  ? testRelease
+  : { apk_path: '/downloads/DGZZ_3.0.0c_build146_combat_gecko.apk', build: 146 };
 const scareSoulHref = lang === 'en' ? '/scaresoul' : `/${lang}/scaresoul`;
 const pageHeading = {
 	en: 'Destroy Gunners ZZ APK Download & Community',
@@ -173,7 +176,7 @@ const communityUpdateCopy = {
 					<summary>{faqCopy.panel}</summary>
 					<div class="faq-body">
 						<p>{faqCopy.panelBody}</p>
-						<p><a class="download-track" href="/downloads/DGZZ_3.0.0c_build144_gecko.apk" download data-method="faq_gecko_test">{faqCopy.panelDownload} · Build144</a></p>
+						<p><a class="download-track" href={panelTest.apk_path} download data-method="faq_gecko_test">{faqCopy.panelDownload} · Build{panelTest.build}</a></p>
 					</div>
 				</details>
 				<details class="faq-item">
