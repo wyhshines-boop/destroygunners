@@ -1,9 +1,9 @@
 {
-  "build": 154,
+  "build": 156,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
   "date": "2026-12-17",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build154_feedback_gecko.apk",
-  "notes": "支持在公告中点击反馈链接。",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build156_pvp_gecko.apk",
+  "notes": "优化 PvP 追击、侧移和开火节奏。",
   "variant": "gecko"
 }
