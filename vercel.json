@@ -147,8 +147,18 @@
       "permanent": false
     },
     {
+      "source": "/downloads/DGZZ_3.0.0c_build147_badges.apk",
+      "destination": "https://downloads.destroygunners.com/apk/5c4da381c6aa89abe61a9c9d13ce74daecffa31a82346e41e6a9b92d445ae4e4/DGZZ_3.0.0c_build147_badges.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/DGZZ_3.0.0c_build148_badges_gecko.apk",
+      "destination": "https://downloads.destroygunners.com/apk/494a860727b43fe9c8271bc5a567b35e9b74d0eb78aa9f63e54a797744df8290/DGZZ_3.0.0c_build148_badges_gecko.apk",
+      "permanent": false
+    },
+    {
       "source": "/downloads/DGZZ_test_latest.apk",
-      "destination": "https://downloads.destroygunners.com/apk/99f64f88047d1d418aec9fc04c6c044e4922f7da73a7c6539730eb1d3f99af58/DGZZ_3.0.0c_build146_combat_gecko.apk",
+      "destination": "https://downloads.destroygunners.com/apk/494a860727b43fe9c8271bc5a567b35e9b74d0eb78aa9f63e54a797744df8290/DGZZ_3.0.0c_build148_badges_gecko.apk",
       "permanent": false
     }
   ]

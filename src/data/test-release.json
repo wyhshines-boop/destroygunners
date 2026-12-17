@@ -1,9 +1,9 @@
 {
-  "build": 146,
+  "build": 148,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
   "date": "2026-12-17",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build146_combat_gecko.apk",
-  "notes": "地图聊天接入大厅，优化 PvP 匹配和好友装备同步。",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build148_badges_gecko.apk",
+  "notes": "新增公告和聊天红点，聊天提醒可关闭。",
   "variant": "gecko"
 }
