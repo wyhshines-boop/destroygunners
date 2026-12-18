@@ -16,7 +16,7 @@ Workers Builds 项目：`destroygunners`，根目录 `/`，构建命令 `npm run
 
 ## 正式版
 
-普通版 Build 163 使用 `public/community/latest.json`，内置 GeckoView 的兼容版 Build 164 使用 `public/community/latest-gecko.json`。两条更新清单都使用 R2 不可变链接和对应文件的 SHA-256。没有 installed 参数时返回普通版。
+普通版 Build 165 使用 `public/community/latest.json`，内置 GeckoView 的兼容版 Build 166 使用 `public/community/latest-gecko.json`。两条更新清单都使用 R2 不可变链接和对应文件的 SHA-256。没有 installed 参数时返回普通版。
 
 发布新版时保留 `worker.js` 中的历史 GeckoView 构建号，并将被替换的兼容版构建号加入列表。使用 `npx wrangler dev` 核对两类 `/community/latest.json?installed=构建号` 请求。仅运行 Astro 无法验证分流。
 
