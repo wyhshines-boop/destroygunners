@@ -257,8 +257,18 @@
       "permanent": false
     },
     {
+      "source": "/downloads/DGZZ_3.0.0c_build169_pvp.apk",
+      "destination": "https://downloads.destroygunners.com/apk/7444cccee17ec8e59963e10079cb7fa40341a88a1d178fcee9be4bf509b73a14/DGZZ_3.0.0c_build169_pvp.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/DGZZ_3.0.0c_build170_pvp_gecko.apk",
+      "destination": "https://downloads.destroygunners.com/apk/ae20c66bf862234229ba2d9b6f3ceb59ae624a2a35b696a9ab382ff703965138/DGZZ_3.0.0c_build170_pvp_gecko.apk",
+      "permanent": false
+    },
+    {
       "source": "/downloads/DGZZ_test_latest.apk",
-      "destination": "https://downloads.destroygunners.com/apk/03fd9a4c2c20ff6e1e90fa983dfa6d7e1f8466ec0b7c2f713ca13b4686822085/DGZZ_3.0.0c_build168_sync_gecko.apk",
+      "destination": "https://downloads.destroygunners.com/apk/ae20c66bf862234229ba2d9b6f3ceb59ae624a2a35b696a9ab382ff703965138/DGZZ_3.0.0c_build170_pvp_gecko.apk",
       "permanent": false
     }
   ]

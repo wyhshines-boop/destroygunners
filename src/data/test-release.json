@@ -1,9 +1,9 @@
 {
-  "build": 168,
+  "build": 170,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
   "date": "2026-12-18",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build168_sync_gecko.apk",
-  "notes": "修复存档同步和重新登录时的回档问题，隔离离线版存档。",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build170_pvp_gecko.apk",
+  "notes": "缩短 PvP 敌机停顿，连续换位。",
   "variant": "gecko"
 }
