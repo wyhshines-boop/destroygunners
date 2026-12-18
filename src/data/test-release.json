@@ -1,9 +1,9 @@
 {
-  "build": 162,
+  "build": 164,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
   "date": "2026-12-18",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build162_pvp_gecko.apk",
-  "notes": "修复 PvP 周榜，新增每周排名奖励。",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build164_chat_gecko.apk",
+  "notes": "修复 PvP 敌机高速滑行，管理员消息改为绿色。",
   "variant": "gecko"
 }

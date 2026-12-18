@@ -1,10 +1,10 @@
 {
   "package_name": "net.gree.android.pf.greeapp58559a",
-  "version_code": 162,
+  "version_code": 164,
   "version_name": "3.0.0c",
   "website": "https://www.destroygunners.com/zh",
-  "apk_url": "https://downloads.destroygunners.com/apk/83a381a834a41b898896d0335b091a7d3cce2dc3d8deb3070ea5b08902cc9c84/DGZZ_3.0.0c_build162_pvp_gecko.apk",
-  "sha256": "83a381a834a41b898896d0335b091a7d3cce2dc3d8deb3070ea5b08902cc9c84",
-  "force_update": false,
-  "published_at": "2026-12-18T13:53:46+08:00"
+  "apk_url": "https://downloads.destroygunners.com/apk/32f784ec588cb5d52b7ec43094dfc0a3b854ac6360a11ac1325809d9cfc5e6a7/DGZZ_3.0.0c_build164_chat_gecko.apk",
+  "sha256": "32f784ec588cb5d52b7ec43094dfc0a3b854ac6360a11ac1325809d9cfc5e6a7",
+  "force_update": true,
+  "published_at": "2026-12-18T14:42:13+08:00"
 }
