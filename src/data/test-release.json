@@ -1,9 +1,9 @@
 {
-  "build": 172,
+  "build": 174,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
-  "date": "2026-12-18",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build172_pvp_gecko.apk",
-  "notes": "优化 PvP 敌机走位，减少停顿，血量提高约 14%。",
+  "date": "2026-12-19",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build174_rescue_gecko.apk",
+  "notes": "修复存档同步冲突，新增「账户 → 存档救援」。",
   "variant": "gecko"
 }

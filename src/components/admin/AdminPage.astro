@@ -32,6 +32,7 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
   <div class="admin-workspace">
    <aside class="admin-sidebar"><nav aria-label="后台功能">
     <button data-workspace="rewards" class="active" aria-current="page">玩家与奖励</button>
+    <button data-workspace="saves">存档管理</button>
     <button data-workspace="history">发奖记录</button>
     <button data-workspace="notice">公告管理</button>
     <button data-workspace="event">活动图文</button>
@@ -120,6 +121,27 @@ const seo={title:'社区服管理 | Destroy Gunners',description:'Destroy Gunner
 <p>{testRelease.notes}</p>
 <p><a class="test-download" href="/downloads/DGZZ_test_latest.apk" download>下载最新测试版</a></p>
 </div> : <p class="hint">暂无新测试版。</p>}
+</section>
+<section data-view="saves" hidden>
+ <div class="section-heading"><h3>存档管理</h3></div>
+ <form id="save-search" class="row">
+  <label for="save-dgid">DGID</label>
+  <input id="save-dgid" class="grow" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 位玩家 ID" autocomplete="off"/>
+  <button class="go">查询存档</button>
+ </form>
+ <p id="save-result" role="status"></p>
+ <div id="save-current"></div>
+ <div id="save-history"></div>
+ <button type="button" id="save-more" hidden>更早的备份</button>
+ <div id="save-audit"></div>
+ <dialog id="save-confirm" aria-labelledby="restore-title">
+  <h3 id="restore-title">确认恢复存档</h3>
+  <p id="restore-diff"></p>
+  <p>将先备份当前云档。请让玩家暂停游戏，恢复后在原手机核对进度。</p>
+  <label for="confirm-dgid">再次输入玩家 DGID</label>
+  <input id="confirm-dgid" inputmode="numeric" maxlength="10" autocomplete="off"/>
+  <div class="row"><button id="save-cancel">取消</button><button id="save-restore" disabled>备份并恢复</button></div>
+ </dialog>
 </section>
 <section data-view="feedback" hidden>
  <div class="section-heading"><h3>玩家反馈</h3>

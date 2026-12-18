@@ -63,3 +63,14 @@ html.admin-site::-webkit-scrollbar-corner,.admin-shell ::-webkit-scrollbar-corne
 #feedback-items time,#feedback-items small{color:#aad5d8;font-size:14px}
 #feedback-items select,[data-view=feedback] .row select{width:auto}
 #feedback-more{margin-top:16px}
+[data-view=saves] article{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+[data-view=saves] article>div{flex:1 1 230px;overflow-wrap:anywhere}
+[data-view=saves] article p{font-size:.9em;opacity:.85;margin:5px 0}
+[data-view=saves] summary{cursor:pointer;color:#72deda}
+#save-current article{padding:14px;background:#103236;border-left:3px solid #46dfd6}
+#save-confirm{background:#061e24;color:#e0ffff;border:1px solid #4acbc9;width:min(460px,92vw);padding:22px;box-sizing:border-box}
+#save-confirm::backdrop{background:#010809cf}
+#save-confirm input{display:block;width:100%;margin:10px 0 20px}
+#restore-diff{white-space:pre-line;line-height:1.8;color:#ffda93}
+#save-restore:not(:disabled){border-color:#ffc768;color:#ffe6ac}
+#save-dgid{min-width:108px;width:8em}
