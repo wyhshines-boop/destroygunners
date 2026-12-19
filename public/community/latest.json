@@ -1,10 +1,10 @@
 {
   "package_name": "net.gree.android.pf.greeapp58559a",
-  "version_code": 173,
+  "version_code": 175,
   "version_name": "3.0.0c",
   "website": "https://www.destroygunners.com/zh",
-  "apk_url": "https://downloads.destroygunners.com/apk/0172593303e0fcb8aef6a24b6db53e62e84369202a81b53936751d54160be598/DGZZ_3.0.0c_build173_rescue.apk",
-  "sha256": "0172593303e0fcb8aef6a24b6db53e62e84369202a81b53936751d54160be598",
+  "apk_url": "https://downloads.destroygunners.com/apk/1647be22efc1643eaf3a17e8c5ef95b0db58948787e4edbab4f26411823ecddd/DGZZ_3.0.0c_build175_mecha.apk",
+  "sha256": "1647be22efc1643eaf3a17e8c5ef95b0db58948787e4edbab4f26411823ecddd",
   "force_update": false,
-  "published_at": "2026-12-19T00:38:34+08:00"
+  "published_at": "2026-12-19T17:46:42+08:00"
 }

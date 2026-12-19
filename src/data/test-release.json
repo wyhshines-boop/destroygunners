@@ -1,9 +1,9 @@
 {
-  "build": 174,
+  "build": 176,
   "version": "3.0.0c",
   "title": "GeckoView 兼容测试版",
   "date": "2026-12-19",
-  "apk_path": "/downloads/DGZZ_3.0.0c_build174_rescue_gecko.apk",
-  "notes": "修复存档同步冲突，新增「账户 → 存档救援」。",
+  "apk_path": "/downloads/DGZZ_3.0.0c_build176_mecha_gecko.apk",
+  "notes": "开放 7 台机甲，5 台可用金币购买，2 台通过蓝图解锁。",
   "variant": "gecko"
 }
